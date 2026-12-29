@@ -1,0 +1,27 @@
+{
+  "calva.replConnectSequences": [
+    {
+      "name": "Clojurelings (Babashka)",
+      "projectType": "babashka",
+      "projectRootPath": ["."],
+      "cljsType": "none",
+      "nReplPortFile": [".nrepl-port"],
+      "autoSelectForJackIn": true,
+      "autoSelectForConnect": true
+    },
+    {
+      "name": "Clojurelings (JVM fast-repl)",
+      "projectType": "custom",
+      "projectRootPath": ["."],
+      "cljsType": "none",
+      "customJackInCommandLine": "fast-repl",
+      "nReplPortFile": [".nrepl-port"],
+      "autoSelectForJackIn": false,
+      "autoSelectForConnect": false
+    }
+  ],
+  "search.exclude": {
+    ".dev/**": true,
+    "resources/clojurelings/**": true
+  }
+}

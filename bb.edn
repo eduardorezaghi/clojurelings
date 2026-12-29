@@ -1,0 +1,34 @@
+{:paths ["src" "resources"]
+ :tasks
+ {:requires ([clojurelings.cli :as cli])
+  watch     {:doc "Start interactive watch mode (default)"
+             :task (apply cli/-main "watch" *command-line-args*)}
+  nvc       {:doc "Launch nvc (Neovim + Conjure) with auto-connected nREPL and synced panel"
+             :task (apply cli/-main "nvc" *command-line-args*)}
+  fast-repl-build {:doc "Build fast-repl AOT jar + JDK AOT cache (.dev/) for ~0.65s JVM jack-in"
+                   :task (shell "fast-repl" "build")}
+  run       {:doc "Run a single exercise (or the current one)"
+             :override-builtin true
+             :task (apply cli/-main "run" *command-line-args*)}
+  hint      {:doc "Show the hint for an exercise (or the current one)"
+             :task (apply cli/-main "hint" *command-line-args*)}
+  list      {:doc "List all exercises and their status"
+             :task (apply cli/-main "list" *command-line-args*)}
+  verify    {:doc "Verify all exercises in order"
+             :task (apply cli/-main "verify" *command-line-args*)}
+  reset     {:doc "Reset an exercise to its initial state"
+             :task (apply cli/-main "reset" *command-line-args*)}
+  reset-all {:doc "Reset all exercises, solution stubs, and progress"
+             :task (apply cli/-main "reset-all" *command-line-args*)}
+  solution  {:doc "Show the reference solution for an exercise"
+             :task (apply cli/-main "solution" *command-line-args*)}
+  test      {:doc "Run the Clojurelings self-test suite"
+             :extra-paths ["test"]
+             :requires ([clojure.test :as t]
+                        [clojurelings.runner-test]
+                        [clojurelings.exercises-test])
+             :task (let [{:keys [fail error]}
+                         (t/run-tests 'clojurelings.runner-test
+                                      'clojurelings.exercises-test)]
+                     (when (pos? (+ fail error))
+                       (System/exit 1)))}}}

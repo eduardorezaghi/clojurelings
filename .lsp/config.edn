@@ -1,0 +1,2 @@
+{:source-paths ["src" "exercises"]
+ :paths-ignore-regex [".*/(resources|solutions|\\.(clj-kondo|cpcache|lsp|calva|dev))/.*"]}

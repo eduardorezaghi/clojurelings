@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if ! command -v bb >/dev/null 2>&1; then
+  echo "Error: Babashka (bb) is required to run clojurelings." >&2
+  echo "Install it from https://babashka.org/ or run exercises directly with 'clj'." >&2
+  exit 1
+fi
+
+cd "$SCRIPT_DIR"
+exec bb -m clojurelings.cli "$@"

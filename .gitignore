@@ -1,0 +1,11 @@
+.clojurelings-state.txt
+.calva/
+.cpcache/
+.dev/
+.nrepl-port
+.lsp/.cache/
+.clj-kondo/.cache/
+.clj-kondo/imports/
+target/
+*.class
+.DS_Store

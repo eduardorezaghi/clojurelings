@@ -1,0 +1,293 @@
+{:version 1
+ :exercises
+ [;; 00_intro
+  {:name "intro1"
+   :dir "00_intro"
+   :topic "Intro"
+   :test false
+   :run-main true
+   :hint "This exercise already passes! Press `n` in watch mode (or run `./clojurelings next`) to advance to intro2."}
+  {:name "intro2"
+   :dir "00_intro"
+   :topic "Intro"
+   :test true
+   :run-main true
+   :hint "Clojure's standard function to print a line to stdout is `println`, not `printline`."}
+
+  ;; 01_expressions
+  {:name "expressions1"
+   :dir "01_expressions"
+   :topic "Expressions"
+   :hint "Clojure uses prefix notation: `(operator arg1 arg2 ...)`. Remember operators like `+` and `*` accept any number of arguments."}
+  {:name "expressions2"
+   :dir "01_expressions"
+   :topic "Expressions"
+   :hint "Ratios like `1/3` stay exact in Clojure (`(+ 1/3 1/6)` is `1/2`). Keywords start with `:` (e.g. `:ok`)."}
+  {:name "expressions3"
+   :dir "01_expressions"
+   :topic "Expressions"
+   :hint "`str` concatenates values (ignoring `nil`). Check `clojure.string/trim`, `clojure.string/upper-case`, and `clojure.string/join`."}
+
+  ;; 02_bindings
+  {:name "bindings1"
+   :dir "02_bindings"
+   :topic "Bindings"
+   :hint "Use `(def name value)` for top-level vars and `(let [a 1 b 2] ...)` with square brackets for local bindings."}
+  {:name "bindings2"
+   :dir "02_bindings"
+   :topic "Bindings"
+   :hint "Bindings inside a single `let` vector are evaluated sequentially—later bindings can reference earlier ones or shadow a name without mutating anything."}
+  {:name "bindings3"
+   :dir "02_bindings"
+   :topic "Bindings"
+   :hint "`let` has an implicit `do` and returns the value of its last expression. Wrap multiple expressions inside an `if` branch with `(do ...)`."}
+
+  ;; 03_functions
+  {:name "functions1"
+   :dir "03_functions"
+   :topic "Functions"
+   :hint "Define a zero-argument function with `(defn call-me [] ...)`."}
+  {:name "functions2"
+   :dir "03_functions"
+   :topic "Functions"
+   :hint "Clojure functions do not use a `return` keyword—the last expression evaluated in the body is the return value."}
+  {:name "functions3"
+   :dir "03_functions"
+   :topic "Functions"
+   :hint "Multi-arity syntax wraps each arity in parens: `(defn greet ([name] (greet \"Hello\" name)) ([prefix name] ...))`. Variadic parameters use `[& xs]`."}
+  {:name "functions4"
+   :dir "03_functions"
+   :topic "Functions"
+   :hint "Anonymous functions can be written `(fn [x] ...)` or `#(... % ...)`. A function can return another function that closes over its parameters."}
+
+  ;; 04_conditionals
+  {:name "conditionals1"
+   :dir "04_conditionals"
+   :topic "Conditionals"
+   :hint "In Clojure, ONLY `nil` and `false` are falsy! `0`, `\"\"`, `[]`, and `{}` are all truthy."}
+  {:name "conditionals2"
+   :dir "04_conditionals"
+   :topic "Conditionals"
+   :hint "`cond` checks predicate/result pairs in order with `:else` as the default. `case` dispatches in O(1) on compile-time constants with a single trailing default expression."}
+  {:name "conditionals3"
+   :dir "04_conditionals"
+   :topic "Conditionals"
+   :hint "`when` returns `nil` if the condition is falsy. `if-let` and `when-let` bind a value and branch on whether it is truthy."}
+
+  ;; Quiz 1
+  {:name "quiz1"
+   :dir "quizzes"
+   :topic "Quiz 1"
+   :hint "Combine `defn`, `let`, and `cond`/`if`. Watch boundary conditions like `<=` vs `<`."}
+
+  ;; 05_collections
+  {:name "collections1"
+   :dir "05_collections"
+   :topic "Collections"
+   :hint "`conj` adds in the natural place for each collection: the END of a vector `[1 2]` and the FRONT of a list `'(1 2)`."}
+  {:name "collections2"
+   :dir "05_collections"
+   :topic "Collections"
+   :hint "Maps are immutable: `assoc`, `dissoc`, `update`, and `merge` return new maps and leave the original untouched."}
+  {:name "collections3"
+   :dir "05_collections"
+   :topic "Collections"
+   :hint "Keywords, maps, and sets are all callable as functions! `(:name m)`, `(m :name)`, and `(#{:a :b} x)` all work. Use `clojure.set/union`, `intersection`, and `difference`."}
+  {:name "collections4"
+   :dir "05_collections"
+   :topic "Collections"
+   :hint "Use `get-in`, `assoc-in`, and `update-in` with a vector of keys like `[:user :profile :age]`."}
+
+  ;; 06_destructuring
+  {:name "destructuring1"
+   :dir "06_destructuring"
+   :topic "Destructuring"
+   :hint "Sequential destructuring uses `[first-el second-el & rest-els :as whole]`. Use `_` for ignored positions."}
+  {:name "destructuring2"
+   :dir "06_destructuring"
+   :topic "Destructuring"
+   :hint "Map destructuring uses `{:keys [a b] :or {b default-val} :as whole}`."}
+  {:name "destructuring3"
+   :dir "06_destructuring"
+   :topic "Destructuring"
+   :hint "You can nest vector and map destructuring arbitrarily, and accept keyword args with `[x & {:keys [k] :or {k v}}]`."}
+
+  ;; 07_sequences
+  {:name "sequences1"
+   :dir "07_sequences"
+   :topic "Sequences"
+   :hint "`map` returns a lazy seq; `mapv` returns a vector. `(map f coll1 coll2)` pairs corresponding elements from both collections."}
+  {:name "sequences2"
+   :dir "07_sequences"
+   :topic "Sequences"
+   :hint "`filter` keeps truthy matches, `remove` drops them, `keep` collects non-nil results of `(f x)`, `some` returns the first truthy result (not necessarily `true`)."}
+  {:name "sequences3"
+   :dir "07_sequences"
+   :topic "Sequences"
+   :hint "`(reduce f init coll)` folds a collection into one value. `(reductions f init coll)` returns all intermediate accumulator values."}
+  {:name "sequences4"
+   :dir "07_sequences"
+   :topic "Sequences"
+   :hint "Check `group-by`, `frequencies`, `sort-by` (pass `>` as comparator for descending), and `(partition n step coll)`."}
+  {:name "sequences5"
+   :dir "07_sequences"
+   :topic "Sequences"
+   :hint "Infinite sequences like `(iterate f x)` or `(range)` are lazy—always bound them with `take` or `take-while` before realizing. `for` supports `:when` and `:let` modifiers."}
+
+  ;; 08_threading
+  {:name "threading1"
+   :dir "08_threading"
+   :topic "Threading"
+   :hint "Thread-first `->` inserts each result as the FIRST argument to the next form—ideal for map functions (`assoc`, `update`, `dissoc`)."}
+  {:name "threading2"
+   :dir "08_threading"
+   :topic "Threading"
+   :hint "Thread-last `->>` inserts each result as the LAST argument to the next form—ideal for sequence functions (`filter`, `map`, `reduce`)."}
+  {:name "threading3"
+   :dir "08_threading"
+   :topic "Threading"
+   :hint "`some->` short-circuits on `nil`. `cond->` applies steps conditionally. `comp` composes right-to-left, `partial` pre-fills args, and `juxt` runs multiple fns on the same input."}
+
+  ;; Quiz 2
+  {:name "quiz2"
+   :dir "quizzes"
+   :topic "Quiz 2"
+   :hint "Chain `->>` with `filter`, `group-by`, `map`/`reduce`, and `sort-by`. Remember `clojure.string/lower-case` and `frequencies` for `top-words`."}
+
+  ;; 09_recursion
+  {:name "recursion1"
+   :dir "09_recursion"
+   :topic "Recursion"
+   :hint "Use `(loop [acc init, n n] (if ... acc (recur ...)))`. `recur` must be in tail position and rebinds without consuming stack frames."}
+  {:name "recursion2"
+   :dir "09_recursion"
+   :topic "Recursion"
+   :hint "For nested trees, branch on `(sequential? node)` or `(map? node)`, or use `clojure.walk/postwalk` to transform bottom-up."}
+  {:name "recursion3"
+   :dir "09_recursion"
+   :topic "Recursion"
+   :hint "`memoize` caches results of a pure function. For `trampoline`, return a zero-arg function `#(other-fn ...)` instead of calling directly."}
+
+  ;; 10_namespaces
+  {:name "namespaces1"
+   :dir "10_namespaces"
+   :topic "Namespaces"
+   :hint "In `(ns ...)`, add `(:require [clojure.string :as str] [clojure.set :refer [union]])`."}
+  {:name "namespaces2"
+   :dir "10_namespaces"
+   :topic "Namespaces"
+   :hint "`defn-` creates a namespace-private function. Dynamic vars need `^:dynamic` metadata (conventionally named `*earmuffs*`) to be rebound with `(binding [*var* val] ...)`."}
+
+  ;; 11_errors
+  {:name "errors1"
+   :dir "11_errors"
+   :topic "Errors"
+   :hint "Use `(try ... (catch NumberFormatException _ default) (finally ...))`."}
+  {:name "errors2"
+   :dir "11_errors"
+   :topic "Errors"
+   :hint "Throw structured errors with `(throw (ex-info \"msg\" {:code :insufficient-funds ...}))` and inspect them with `ex-message` and `ex-data`."}
+  {:name "errors3"
+   :dir "11_errors"
+   :topic "Errors"
+   :hint "Return `{:ok value}` or `{:error reason}` maps to avoid exceptions for expected failures. Preconditions go in a map right after the parameter vector: `{:pre [(pos? x)]}`."}
+
+  ;; 12_polymorphism
+  {:name "polymorphism1"
+   :dir "12_polymorphism"
+   :topic "Polymorphism"
+   :hint "Define dispatch with `(defmulti area :shape)` and implementations with `(defmethod area :circle [{:keys [r]}] ...)`, plus `:default` for unknown shapes."}
+  {:name "polymorphism2"
+   :dir "12_polymorphism"
+   :topic "Polymorphism"
+   :hint "Define `(defprotocol Describable (describe [this]))` and extend existing types with `(extend-type String Describable (describe [this] ...))`."}
+  {:name "polymorphism3"
+   :dir "12_polymorphism"
+   :topic "Polymorphism"
+   :hint "`(defrecord Account [id balance] Proto (method [this ...] ...))` creates `->Account` and `map->Account` constructors, and instances work with `:id`, `assoc`, and `update`."}
+
+  ;; 13_state
+  {:name "state1"
+   :dir "13_state"
+   :topic "State"
+   :hint "Create an atom with `(atom init)`, read it with `@a` (or `(deref a)`), update it functionally with `(swap! a f args...)`, or replace it with `(reset! a val)`."}
+  {:name "state2"
+   :dir "13_state"
+   :topic "State"
+   :hint "Pass `:validator pred` to `(atom init :validator #(>= % 0))`. Attach a watch with `(add-watch a :key (fn [k r old-val new-val] ...))`."}
+  {:name "state3"
+   :dir "13_state"
+   :topic "State"
+   :hint "Refs can only be modified inside `(dosync ...)` using `(alter r f args...)`. Throw an `ex-info` inside `dosync` to abort the transaction cleanly."}
+  {:name "state4"
+   :dir "13_state"
+   :topic "State"
+   :hint "`future` runs on a thread pool (`@f` waits). `promise` is filled with `(deliver p v)`. `delay` computes once on first `@d`. `agent` updates async via `(send ag f)` and waits with `(await ag)`."}
+
+  ;; Quiz 3
+  {:name "quiz3"
+   :dir "quizzes"
+   :topic "Quiz 3"
+   :hint "Use `defmulti` on `:type` (`:deposit`, `:withdraw`), validate overdraft with `ex-info`, replay events with `reduce`, and store the event log in an `atom`."}
+
+  ;; 14_macros
+  {:name "macros1"
+   :dir "14_macros"
+   :topic "Macros"
+   :hint "In `(defmacro unless [pred body] ...)`, use syntax-quote `` `(if (not ~pred) ~body) `` so `body` is NOT evaluated when `pred` is truthy."}
+  {:name "macros2"
+   :dir "14_macros"
+   :topic "Macros"
+   :hint "Use `~@body` to splice multiple body forms into `(do ~@body)`, and suffix local bindings with `#` (like `res#`) for hygienic auto-gensym."}
+  {:name "macros3"
+   :dir "14_macros"
+   :topic "Macros"
+   :hint "Macros receive unevaluated code as data! `(infix (1 + 2))` receives the list `(1 + 2)`—rearrange it to `(~op ~lhs ~rhs)`."}
+
+  ;; 15_interop
+  {:name "interop1"
+   :dir "15_interop"
+   :topic "Java Interop"
+   :hint "Instance method: `(.toUpperCase s)`. Static method: `(Math/abs n)`. Constructor: `(StringBuilder.)`. Chain mutating calls with `(doto (StringBuilder.) (.append \"a\") ...)`."}
+  {:name "interop2"
+   :dir "15_interop"
+   :topic "Java Interop"
+   :hint "Use `M` suffix for `BigDecimal` (`0.1M`, `0.2M`) to avoid IEEE-754 float drift. Import `java.time.LocalDate` and call `(LocalDate/of y m d)`, `(.plusDays d n)`, `(.isBefore a b)`."}
+
+  ;; 16_testing
+  {:name "testing1"
+   :dir "16_testing"
+   :topic "Testing"
+   :min-assertions 5
+   :hint "Fill in the `(is ...)` assertions using `=`, `thrown?`, and `thrown-with-msg?` so at least 5 assertions run and pass."}
+  {:name "testing2"
+   :dir "16_testing"
+   :topic "Testing"
+   :min-assertions 5
+   :hint "Read the failing tests carefully to spot the off-by-one bug in `clamp` and `apply-discount`, then add your own edge-case assertions."}
+
+  ;; 17_transducers
+  {:name "transducers1"
+   :dir "17_transducers"
+   :topic "Transducers"
+   :hint "Calling `map`, `filter`, or `take` with 1 argument returns a transducer. Compose them left-to-right with `(comp (filter ...) (map ...) (take ...))` and run with `into` or `transduce`."}
+  {:name "transducers2"
+   :dir "17_transducers"
+   :topic "Transducers"
+   :hint "A custom transducer is `(fn [rf] (fn ([] (rf)) ([result] (rf result)) ([result input] ...)))`. Use `cat` to flatten nested collections and `dedupe` to drop consecutive duplicates."}
+
+  ;; 18_spec
+  {:name "spec1"
+   :dir "18_spec"
+   :topic "Spec"
+   :hint "Define specs with `(s/def ::name pred)` using `s/and`, `s/or`, and `s/coll-of`. Check with `(s/valid? spec val)` and parse with `(s/conform spec val)`."}
+  {:name "spec2"
+   :dir "18_spec"
+   :topic "Spec"
+   :hint "Use `(s/keys :req-un [::id ::amount] :opt-un [::memo])` for unqualified map keys, and `(s/explain-data spec val)` to inspect validation failures."}
+
+  ;; Quiz 4 - Final Capstone (SICP-inspired!)
+  {:name "quiz4"
+   :dir "quizzes"
+   :topic "Final Capstone"
+   :hint "Build `eval-expr` recursively over `[expr env]`: numbers/booleans self-evaluate, symbols look up in `env`, lists dispatch on `if`, `let`, `fn`, or function application `(apply f args)`."}]}
